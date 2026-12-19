@@ -236,7 +236,9 @@ export async function runCli(
             io.stderr(formatTypeDiagnostic(diagnostic))
             if (diagnostic.category === 'error') typeErrorCount += 1
           }
-        } else {
+        } else if (tsconfig) {
+          // --tsconfig を明示したのに型診断できない場合だけ知らせる。
+          // 既定では従来動作へ静かに倒す（tsconfig の無いプロジェクトを騒がせない）。
           io.stderr(`Type diagnostics skipped: ${typeResult.reason}`)
         }
       }
