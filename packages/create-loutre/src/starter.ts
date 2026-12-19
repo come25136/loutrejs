@@ -38,6 +38,7 @@ const renamedTemplateFiles = new Map([
   ['_gitignore', '.gitignore'],
   ['_oxlintrc.json', '.oxlintrc.json'],
   ['_oxfmtrc.json', '.oxfmtrc.json'],
+  ['_vscode', '.vscode'],
 ])
 
 export interface StarterOptions {
@@ -170,6 +171,7 @@ function renderPackageJson(options: StarterOptions): string {
       },
       devDependencies: {
         '@loutrejs/cli': loutreVersion,
+        '@loutrejs/oxlint-plugin': loutreVersion,
         oxfmt: '^0.65.0',
         oxlint: '^1.80.0',
         typescript: '^7.1.2',
