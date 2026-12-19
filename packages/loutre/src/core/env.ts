@@ -24,6 +24,20 @@ export interface EnvClass<TSchema extends EnvSchema = EnvSchema> extends Class<
   ): EnvKey<SchemaOutput<TSchema>[TKey]>
 }
 
+/**
+ * 環境変数のスキーマを宣言する。返り値を継承したクラスをModuleの `environment` に登録すると、
+ * 起動時に検証済みの値がproviderとして注入できるようになる。
+ *
+ * @example
+ * ```ts
+ * export class AppEnv extends env(
+ *   z.object({ PORT: z.coerce.number().int().positive().default(3000) }),
+ * ) {}
+ *
+ * const AppModule = module({ environment: [AppEnv], executions: [GreetingHttp] })
+ * // 利用側: constructor(readonly env = inject(AppEnv)) {}
+ * ```
+ */
 export function env<TSchema extends EnvSchema>(
   schema: TSchema,
 ): EnvClass<TSchema> {

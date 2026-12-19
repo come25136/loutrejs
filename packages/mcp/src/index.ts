@@ -15,6 +15,10 @@ export type {
   McpVerifiedAccessToken,
 } from './oauth.js'
 
+/**
+ * MCP Extensionの公開API（`@loutrejs/mcp` の `mcp`）。
+ * Contract宣言・endpoint実装・利用者向けエラーをここから使う。
+ */
 export const mcp = Object.freeze({
   contract: defineMcpContract,
   implementation: defineMcpImplementation,

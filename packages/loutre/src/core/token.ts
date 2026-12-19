@@ -23,6 +23,15 @@ export type TokenValue<TToken> =
       ? Value
       : never
 
+/**
+ * 依存注入のtokenを定義する。クラスで表せない依存（設定値・interface・外部driver）に使う。
+ * 登録は `provide(token).useValue(...)` 等、取得は `inject(token)`。
+ *
+ * @example
+ * ```ts
+ * export const DATABASE = token<InMemoryDatabase>('database.primary')
+ * ```
+ */
 export function token<T>(id: string, options: TokenOptions = {}): Token<T> {
   return Object.freeze({
     kind: 'token' as const,

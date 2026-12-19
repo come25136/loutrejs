@@ -51,6 +51,21 @@ export type TriggerDefinition =
   | FixedDelayTriggerDefinition
   | QueueConsumerTriggerDefinition
 
+/**
+ * Taskを宣言する（`@loutrejs/loutre/tasks`）。
+ * `factory` は依存を `inject()` の既定引数で受け取り、入力を受けて実行する関数を返す。
+ * 実行契機は {@link cron} / {@link fixedDelay} / {@link consume} のTriggerで宣言する。
+ *
+ * @example
+ * ```ts
+ * export const cleanup = task<void, void>({
+ *   name: 'cleanup',
+ *   factory: () => async () => {
+ *     console.log('cleanup')
+ *   },
+ * })
+ * ```
+ */
 export function task<TInput = void, TOutput = void>(definition: {
   readonly name: string
   readonly factory: () => TaskRuntime<TInput, TOutput>
@@ -68,6 +83,11 @@ export function task<TInput = void, TOutput = void>(definition: {
   })
 }
 
+/**
+ * cron式でTaskを定期実行するTriggerを宣言する（`trigger.cron`）。
+ * `timezone` は必須で、重なった場合の扱いは `overlap`（既定 `'skip'`）で決める。
+ * 対象Taskは入力なし（void）である必要がある。
+ */
 export function cron<const TTask extends AnyTaskDefinition>(
   declaration: {
     readonly name: string
@@ -89,6 +109,20 @@ export function cron<const TTask extends AnyTaskDefinition>(
   })
 }
 
+/**
+ * 前回完了から一定間隔でTaskを実行するTriggerを宣言する（`trigger.fixedDelay`）。
+ * `delay` はミリ秒で、`immediate: true` で起動直後にも実行する。
+ *
+ * @example
+ * ```ts
+ * export const heartbeat = trigger.fixedDelay({
+ *   name: 'heartbeat',
+ *   delay: 5_000,
+ *   immediate: true,
+ *   task: cleanup,
+ * })
+ * ```
+ */
 export function fixedDelay<const TTask extends AnyTaskDefinition>(
   declaration: {
     readonly name: string
@@ -121,6 +155,11 @@ type ConsumerTaskConstraint<TQueue, TTask> = [TaskInput<TTask>] extends [
     : never
   : never
 
+/**
+ * Queueのpayloadを受けてTaskを実行するTriggerを宣言する（`trigger.consume`）。
+ * Queueのpayload型とTaskの入力型が一致している必要がある。
+ * driver（BullMQ等）は同じModuleのproviderとして登録する。
+ */
 export function consume<
   const TQueue extends QueueDescriptor<any>,
   const TTask extends AnyTaskDefinition,

@@ -79,6 +79,27 @@ export type ModuleTemplate<
   readonly [moduleTypeInfo]?: ModuleTypeInfo<TDefinition>
 }
 
+/**
+ * Moduleを宣言する。providers・executions・imports・environmentを束ね、
+ * Application Modelの構成単位になる。関数を渡すと引数で構成を変えられる動的Module templateになる。
+ *
+ * @example
+ * ```ts
+ * const AppModule = module({
+ *   name: 'AppModule',
+ *   providers: [GreetingService],
+ *   executions: [GreetingHttp],
+ * })
+ * ```
+ *
+ * @example 動的Module
+ * ```ts
+ * const DatabaseModule = module((options: { url: string }) => ({
+ *   providers: [provide(DatabaseUrl).useValue(options.url)],
+ * }))
+ * // 利用側: application({ modules: [DatabaseModule({ url })] })
+ * ```
+ */
 export function module<const TDefinition extends ModuleDefinition>(
   definition: TDefinition,
 ): ModuleInstance<TDefinition>

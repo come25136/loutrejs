@@ -8,6 +8,10 @@ import { validateSchema, SchemaValidationError } from '@loutrejs/loutre'
 import { snapshotJson } from './json.js'
 class PublicToolError extends Error {}
 
+/**
+ * Tool利用者へそのまま見せてよいエラーを作る（`mcp.toolError`）。
+ * handlerから `throw` すると、内部エラーの詳細を伏せたままmessageが返る。
+ */
 export function toolError(message: string): Error {
   return new PublicToolError(message)
 }

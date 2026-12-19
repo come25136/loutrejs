@@ -46,6 +46,23 @@ export interface McpImplementation<
       ]
 > {}
 
+/**
+ * MCP Contractを宣言する（`mcp.contract`）。
+ * Toolごとに説明・scope・input/outputスキーマを定義し、実装（{@link defineMcpImplementation}）の正本になる。
+ * Tool名はContractのキーで指定する。
+ *
+ * @example
+ * ```ts
+ * const GreetingContract = mcp.contract({
+ *   greet: {
+ *     description: '名前を指定して挨拶する',
+ *     scopes: [],
+ *     input: z.object({ name: z.string().min(1) }),
+ *     output: z.object({ message: z.string() }),
+ *   },
+ * })
+ * ```
+ */
 export function defineMcpContract<const TTools extends McpTools>(
   tools: TTools &
     Record<Extract<keyof TTools, symbol>, never> & {
@@ -86,6 +103,26 @@ export function defineMcpContract(tools: McpTools): McpContract {
   return Object.freeze(contract)
 }
 
+/**
+ * MCP endpointの実装を宣言する（`mcp.implementation`）。
+ * HTTP Contractのワイルドカードrawルートへ載せ、`factory` がTool handler一式を返す。
+ * 依存は `inject()` の既定引数で受け取る。
+ *
+ * @example
+ * ```ts
+ * const greetingEndpoint = mcp.implementation({
+ *   name: 'greeting',
+ *   version: '1.0.0',
+ *   route: ApiContract.routes.mcp,
+ *   contract: GreetingContract,
+ *   factory: () => ({
+ *     tools: {
+ *       greet: ({ input }) => ({ message: `Hello, ${input.name}!` }),
+ *     },
+ *   }),
+ * })
+ * ```
+ */
 export function defineMcpImplementation<
   const TRoute extends HttpContractRawRoute,
   const TContract extends McpContract,

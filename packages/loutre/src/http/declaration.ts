@@ -47,6 +47,19 @@ export type HttpRawExecutionDefinition = ExecutionDefinition<
   typeof httpExecutionExtension
 >
 
+/**
+ * スキーマ検証を介さない生のHTTPルートを宣言する（`http.raw`）。
+ * Contractの型付けが不要なWebhook受信やプロキシなど、Request/Responseを直接扱う場合に使う。
+ *
+ * @example
+ * ```ts
+ * export const Webhook = http.raw({
+ *   name: 'Webhook',
+ *   route: { method: 'POST', path: '/webhooks/example' },
+ *   factory: () => async (ctx) => new Response(await ctx.request.text()),
+ * })
+ * ```
+ */
 export function defineHttpRaw<
   const TMiddlewares extends readonly AnyHttpMiddleware[] = readonly [],
 >(
@@ -66,6 +79,10 @@ export function defineHttpRaw(definition: {
   } satisfies HttpDefinition)
 }
 
+/**
+ * 生のHTTPルートの処理を別のExecutionへ委譲する（`http.delegate`）。
+ * MCP endpointのように、別プロトコルの実行単位をHTTPパスへ載せる場合に使う。
+ */
 export function defineHttpDelegate<
   const TMiddlewares extends readonly AnyHttpMiddleware[] = readonly [],
 >(
@@ -90,6 +107,26 @@ export type HttpExecutionDefinition<
 > = HttpImplementationDefinition<TContract> &
   ExecutionDefinition<typeof httpExecutionExtension>
 
+/**
+ * HTTP Contractを宣言する（`http.contract`）。
+ * ルートごとにmethod・path・request/responseスキーマを定義し、実装（{@link defineHttpImplementation}）と
+ * OpenAPI生成の正本になる。契約全体を束縛する変数は `contract` または `OrdersContract` のように命名する。
+ * ネストしたbranchではpath・responses・middlewaresを継承できる。
+ *
+ * @example
+ * ```ts
+ * export const GreetingContract = http.contract({
+ *   greet: {
+ *     method: 'GET',
+ *     path: '/greetings/{name}',
+ *     request: { params: { name: z.string().min(1) } },
+ *     responses: {
+ *       ok: { status: 200, body: z.object({ message: z.string() }) },
+ *     },
+ *   },
+ * })
+ * ```
+ */
 export function defineHttpContract<const TTree extends HttpContractRouteTree>(
   routes: TTree &
     (Extract<
@@ -252,6 +289,27 @@ function assertValidResponseNames(
   }
 }
 
+/**
+ * HTTP Contractの実装を宣言する（`http.implementation`）。
+ * `factory` は依存を `inject()` の既定引数で受け取り、Contractの全ルートに対応するhandlerを返す。
+ * handlerの戻り値は `schema: Contract.<route>.<response>` と `body` の組で、型検査される。
+ *
+ * @example
+ * ```ts
+ * export const GreetingHttp = http.implementation({
+ *   name: 'GreetingHttp',
+ *   contract: GreetingContract,
+ *   factory: (greetings = inject(GreetingService)) => ({
+ *     async greet(ctx) {
+ *       return {
+ *         schema: GreetingContract.greet.ok,
+ *         body: greetings.greet(ctx.input.params.name),
+ *       }
+ *     },
+ *   }),
+ * })
+ * ```
+ */
 export function defineHttpImplementation<
   const TContract extends HttpContract,
   const THandlers extends object = {},
@@ -280,6 +338,11 @@ export function defineHttpImplementation(definition: {
   } satisfies HttpDefinition)
 }
 
+/**
+ * HTTP middlewareを宣言する（`http.middleware`）。
+ * 認証のように、後続handlerへ型付きstateを渡す横断処理に使う。
+ * Contractの `middlewares` に列挙して適用する。
+ */
 export function defineHttpMiddleware<
   TContribution extends object = {},
 >(definition: {
@@ -303,6 +366,10 @@ export const validate = Object.freeze({
   body: bodyValidation,
 })
 
+/**
+ * HTTP Extensionの公開API（`@loutrejs/loutre/http` の `http`）。
+ * Contract宣言・実装・middleware・認証・CORS・エラー変換をここから使う。
+ */
 export const executionHttp = Object.freeze({
   isWebSocketUpgrade,
   basicAuth,

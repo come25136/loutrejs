@@ -24,6 +24,17 @@ export interface ArgsClass<
   ): ArgsKey<SchemaOutput<TSchema>[TKey]>
 }
 
+/**
+ * 起動引数のスキーマを宣言する。返り値を継承したクラスを `application({ arguments })` に渡すと、
+ * 検証済みの値がproviderとして注入できるようになる。CLIやTask実行の入力に使う。
+ *
+ * @example
+ * ```ts
+ * export class AppArgs extends args(
+ *   z.object({ name: z.string().min(1).default('World') }),
+ * ) {}
+ * ```
+ */
 export function args<TSchema extends ArgsSchema>(
   schema: TSchema,
 ): ArgsClass<TSchema> {

@@ -71,6 +71,17 @@ export class InjectionContextError extends Error {
   }
 }
 
+/**
+ * 現在の注入コンテキストから依存を解決する。
+ * providerのconstructorやexecutionの `factory` の既定引数で使うのが基本形で、
+ * 解決対象はModuleのprovidersに登録されている必要がある。
+ * 注入コンテキスト外で呼ぶと {@link InjectionContextError} を投げる。
+ *
+ * @example
+ * ```ts
+ * factory: (greetings = inject(GreetingService)) => ({ ... })
+ * ```
+ */
 export function inject<TToken extends TokenLike>(
   token: TToken,
 ): TokenValue<TToken> {

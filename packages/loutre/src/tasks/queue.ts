@@ -37,6 +37,18 @@ export interface QueueConsumerDriver {
   }): Promise<QueueConsumerHandle>
 }
 
+/**
+ * Queueを宣言する。`payload` スキーマがconsumer Taskの入力型になる。
+ * 実driverとの接続は `bindQueueDriver()` やBullMQ等のprovider登録で行う。
+ *
+ * @example
+ * ```ts
+ * const orders = queue({
+ *   name: 'orders',
+ *   payload: z.object({ id: z.string() }),
+ * })
+ * ```
+ */
 export function queue<
   const TSchema extends StandardSchemaV1,
   const TName extends string = string,
@@ -70,6 +82,10 @@ export function queueRuntimeToken(
   return descriptor[queueDriverToken]
 }
 
+/**
+ * Queueへconsumer driverを結び付けるprovider登録を作る。
+ * Moduleの `providers` に入れて使う。
+ */
 export function bindQueueDriver(
   descriptor: QueueDescriptor,
   driver: QueueConsumerDriver,
