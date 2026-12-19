@@ -9,5 +9,9 @@
   "endOfLine": "lf",
   "proseWrap": "preserve",
   "sortPackageJson": false,
-  "ignorePatterns": ["dist/**", "node_modules/**"]
+  "ignorePatterns": [
+    "dist/**",
+    "node_modules/**",
+    "packages/graphql-content-mapper/ambient.d.ts"
+  ]
 }

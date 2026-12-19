@@ -1,0 +1,47 @@
+{
+  "dependencies": {
+    "graphql": "^17.1.0"
+  },
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./ambient": {
+      "types": "./ambient.d.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "ambient.d.ts"
+  ],
+  "license": "MIT",
+  "name": "@loutrejs/graphql-content-mapper",
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "repository": {
+    "directory": "packages/graphql-content-mapper",
+    "type": "git",
+    "url": "https://github.com/come25136/loutrejs"
+  },
+  "sideEffects": false,
+  "type": "module",
+  "types": "./dist/index.d.ts",
+  "typescript": {
+    "contentMapper": {
+      "compilerOptions": [],
+      "dynamicConfig": true,
+      "exec": [
+        "node",
+        "dist/server.js"
+      ],
+      "extensions": [
+        ".graphql",
+        ".gql"
+      ]
+    }
+  },
+  "version": "0.12.1"
+}

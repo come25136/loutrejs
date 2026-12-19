@@ -10,7 +10,9 @@
       "@loutrejs/cli",
       "create-loutre",
       "@loutrejs/graphql",
-      "@loutrejs/mcp"
+      "@loutrejs/mcp",
+      "@loutrejs/graphql-content-mapper",
+      "@loutrejs/oxlint-plugin"
     ]
   ],
   "linked": [],

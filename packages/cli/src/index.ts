@@ -47,6 +47,10 @@ import {
 } from './dev/server.js'
 import { startDevApplicationSupervisor } from './dev/run-supervisor.js'
 
+import {
+  collectTypeDiagnostics,
+  formatTypeDiagnostic,
+} from './type-diagnostics.js'
 import type { CliIO } from './cli-io.js'
 export type { CliIO } from './cli-io.js'
 export type { GraphQLCodegenConfig } from './graphql-config.js'
@@ -218,12 +222,28 @@ export async function runCli(
       const target = entry()
       if (!target) return 2
       const graph = await loadApplicationGraph(target, { projectRoot: io.cwd })
-      if (!hasErrorDiagnostics(graph.diagnostics)) {
-        if (graph.diagnostics.length > 0) writeDiagnostics(graph, io)
+      if (graph.diagnostics.length > 0) writeDiagnostics(graph, io)
+      let typeErrorCount = 0
+      if (!args.includes('--no-types')) {
+        const tsconfig = readOption(args, '--tsconfig')
+        const typeResult = await collectTypeDiagnostics({
+          cwd: io.cwd,
+          entry: target,
+          ...(tsconfig ? { tsconfigPath: tsconfig } : {}),
+        })
+        if (typeResult.status === 'checked') {
+          for (const diagnostic of typeResult.diagnostics) {
+            io.stderr(formatTypeDiagnostic(diagnostic))
+            if (diagnostic.category === 'error') typeErrorCount += 1
+          }
+        } else {
+          io.stderr(`Type diagnostics skipped: ${typeResult.reason}`)
+        }
+      }
+      if (!hasErrorDiagnostics(graph.diagnostics) && typeErrorCount === 0) {
         io.stdout('Loutre Application Model is valid.')
         return 0
       }
-      writeDiagnostics(graph, io)
       return 1
     }
 
@@ -1552,6 +1572,7 @@ const valueOptions = new Set([
   '--port',
   '--origin',
   '--ignore',
+  '--tsconfig',
 ])
 
 function readPositionals(args: readonly string[]): string[] {
@@ -1607,7 +1628,7 @@ function helpText(): string {
   return [
     'Loutre CLI',
     '  loutre graphql generate|validate|diff --help',
-    '  loutre check --entry <entry>',
+    '  loutre check --entry <entry> [--tsconfig <path>] [--no-types]',
     '  loutre doctor [--runtime node|bun|cloudflare-workers|electron|aws-lambda] --entry <entry>',
     '  loutre graph all|modules|di|executions|http|runtime --entry <entry> [--format text|json|mermaid] [--theme light|dark]',
     '  loutre dev --entry <entry> [--port 25136] [--origin <origin>] [--ignore <path>] -- <application command>',
