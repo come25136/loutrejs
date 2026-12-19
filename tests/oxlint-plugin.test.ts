@@ -75,9 +75,9 @@ describe('oxlint plugin', () => {
       { 'loutre/contract-naming': 'error' },
     )
     expect(result.status).toBe(1)
-    expect(result.output).toContain('契約全体を表す read')
-    expect(result.output).toContain('契約全体を表す api')
-    expect(result.output).toContain('契約全体を表す Api')
+    expect(result.output).toContain('read binds a whole contract')
+    expect(result.output).toContain('api binds a whole contract')
+    expect(result.output).toContain('Api binds a whole contract')
     expect(result.output).not.toContain('good.ts')
   })
 
@@ -100,8 +100,8 @@ describe('oxlint plugin', () => {
       { 'loutre/no-public-api-alias': 'error' },
     )
     expect(result.status).toBe(1)
-    expect(result.output).toContain('現在の別名: dm')
-    expect(result.output).toContain('現在の別名: h')
+    expect(result.output).toContain('currently aliased as dm')
+    expect(result.output).toContain('currently aliased as h')
     expect(result.output).not.toContain('good.ts')
   })
 

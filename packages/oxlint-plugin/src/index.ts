@@ -133,11 +133,11 @@ function unwrapExpression(node: AstNode): AstNode {
 const noUnknownAssertion: Rule = {
   meta: {
     type: 'problem',
-    docs: { description: 'unknown への型 assertion を禁止する' },
+    docs: { description: 'Disallow type assertions to unknown' },
     schema: [],
     messages: {
       forbidden:
-        'unknownへの型assertionは禁止です。入力の検証、型付きの値の構築、または型宣言の修正で解決してください。',
+        'Type assertions to unknown are not allowed. Validate the input, construct a typed value, or fix the type declaration instead.',
     },
   },
   create(context) {
@@ -182,12 +182,12 @@ const contractNaming: Rule = {
     type: 'suggestion',
     docs: {
       description:
-        '契約全体を束縛する変数を contract または XxxContract と命名する',
+        'Name variables that bind a whole contract contract or XxxContract',
     },
     schema: [],
     messages: {
       invalidName:
-        '契約全体を表す {{name}} は contract または対象名に Contract を付けた名前にしてください。',
+        '{{name}} binds a whole contract; name it contract or suffix the subject name with Contract.',
     },
   },
   create(context) {
@@ -256,11 +256,11 @@ function publicApiEntry(source: string): string {
 const noPublicApiAlias: Rule = {
   meta: {
     type: 'problem',
-    docs: { description: 'Loutre 公開 API の別名 import を禁止する' },
+    docs: { description: 'Disallow aliased imports of the Loutre public API' },
     schema: [],
     messages: {
       aliased:
-        '{{source}} の公開 API は {{name}} として import してください（現在の別名: {{alias}}）。',
+        'Import the {{source}} public API as {{name}} (currently aliased as {{alias}}).',
     },
   },
   create(context) {
@@ -319,7 +319,7 @@ const noProcessEnv: Rule = {
   meta: {
     type: 'suggestion',
     docs: {
-      description: 'process.env の直接参照を禁止し env() 経由を促す',
+      description: 'Disallow direct process.env access in favour of env()',
     },
     schema: [
       {
@@ -328,7 +328,8 @@ const noProcessEnv: Rule = {
           allowPatterns: {
             type: 'array',
             items: { type: 'string' },
-            description: '許可するファイルパスの正規表現（設定ファイルなど）',
+            description:
+              'Regular expressions for file paths to allow (config files, etc.)',
           },
         },
         additionalProperties: false,
@@ -336,7 +337,7 @@ const noProcessEnv: Rule = {
     ],
     messages: {
       forbidden:
-        'process.env を直接参照せず、env() で宣言した環境変数を使ってください。設定ファイルなど正当な場合は allowPatterns で許可してください。',
+        'Do not access process.env directly; use environment variables declared with env(). Allow legitimate cases such as config files via allowPatterns.',
     },
   },
   create(context) {

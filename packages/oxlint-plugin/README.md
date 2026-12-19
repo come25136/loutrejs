@@ -1,10 +1,10 @@
-# Loutre lint ルール
+# Loutre lint rules
 
-Loutre の規約を oxlint と ESLint のどちらでも検査できるプラグインです。ルールは ESLint v9 互換 API で実装しています。
+A plugin that checks Loutre conventions with either oxlint or ESLint. The rules are implemented with the ESLint v9 compatible API.
 
 ## oxlint
 
-`.oxlintrc.json` の `jsPlugins` にこのパッケージを指定します。
+Point `jsPlugins` in `.oxlintrc.json` at this package.
 
 ```json
 {
@@ -20,7 +20,7 @@ Loutre の規約を oxlint と ESLint のどちらでも検査できるプラグ
 
 ## ESLint
 
-flat config の `recommended` を使えます。
+Use the `recommended` flat config.
 
 ```js
 import loutre from '@loutrejs/oxlint-plugin'
@@ -28,12 +28,12 @@ import loutre from '@loutrejs/oxlint-plugin'
 export default [loutre.configs.recommended]
 ```
 
-## ルール
+## Rules
 
-- `loutre/no-unknown-assertion`: `as unknown` による型 assertion を禁止します。
-- `loutre/contract-naming`: 契約全体を束縛する変数を `contract` または `OrdersContract` のように命名します。
-- `loutre/no-public-api-alias`: `@loutrejs/loutre` などの公開 API の別名 import を禁止します。
-- `loutre/no-process-env`: `process.env` の直接参照を禁止し、`env()` で宣言した環境変数の利用を促します。設定ファイルなど正当な参照は、ルールオプションの `allowPatterns`（ファイルパスへの正規表現の配列）で許可できます。
+- `loutre/no-unknown-assertion`: disallows type assertions through `as unknown`.
+- `loutre/contract-naming`: variables that bind a whole contract must be named `contract` or like `OrdersContract`.
+- `loutre/no-public-api-alias`: disallows aliased imports of public APIs such as `@loutrejs/loutre`.
+- `loutre/no-process-env`: disallows direct `process.env` access and encourages environment variables declared with `env()`. Legitimate references, such as in config files, can be allowed with the rule option `allowPatterns` (an array of regular expressions matched against file paths).
 
 ```json
 {
