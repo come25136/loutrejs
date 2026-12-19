@@ -100,7 +100,9 @@ describe('Node互換entry loader', () => {
         stderr: (message) => stderr.push(message),
       }),
     ).toBe(0)
-    expect(stderr).toEqual([])
+    expect(stderr).toEqual([
+      'Type diagnostics skipped: tsconfig.json が見つかりません。',
+    ])
     expect(stdout.join('\n')).toContain('Loutre Application Model is valid.')
   })
 

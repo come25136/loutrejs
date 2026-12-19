@@ -1,3 +1,4 @@
+import { detectRuntimeEngine } from '@loutrejs/loutre/runtime'
 import { existsSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, isAbsolute, relative, resolve, sep } from 'node:path'
@@ -136,6 +137,15 @@ export interface CollectTypeDiagnosticsOptions {
 export async function collectTypeDiagnostics(
   options: CollectTypeDiagnosticsOptions,
 ): Promise<TypeDiagnosticsResult> {
+  // Bun では typescript/sync の API 生成が Node 内部 API（stdout._handle）に触れて
+  // 例外になるうえ、生成途中の子プロセスが残って CLI が終了しなくなる。
+  // catch で拾っても後始末できないため、Bun では最初から型診断を諦める。
+  if (detectRuntimeEngine() === 'bun') {
+    return {
+      status: 'unavailable',
+      reason: 'Bun では TypeScript API による型診断を利用できません。',
+    }
+  }
   const cwd = resolve(options.cwd)
   const entry = isAbsolute(options.entry)
     ? options.entry
@@ -170,7 +180,16 @@ export async function collectTypeDiagnostics(
     }
   }
   // dependency-cruiser が using 宣言を解釈できないため、明示的な dispose で後始末する。
-  const api = new moduleValue.API({ cwd, runExternalCode: true })
+  // API 生成自体が失敗する環境でも check 全体を落とさず、型診断だけを諦める。
+  let api: InstanceType<typeof moduleValue.API>
+  try {
+    api = new moduleValue.API({ cwd, runExternalCode: true })
+  } catch (error) {
+    return {
+      status: 'unavailable',
+      reason: `型診断の取得に失敗しました: ${error instanceof Error ? error.message : String(error)}`,
+    }
+  }
   try {
     const parsed = api.parseConfigFile(tsconfigPath)
     // composite のまま entry だけを root にすると TS6307 になるため、診断専用に emit 系を落とす。
