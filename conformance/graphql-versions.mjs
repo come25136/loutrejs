@@ -36,7 +36,7 @@ try {
       ]),
     )
     dependencies.graphql = version
-    dependencies.typescript = '7.0.2'
+    dependencies.typescript = '7.1.2'
     dependencies['@types/node'] = '26.6.2'
     dependencies['@graphql-typed-document-node/core'] = '3.2.0'
     await writeFile(

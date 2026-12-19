@@ -172,7 +172,7 @@ function renderPackageJson(options: StarterOptions): string {
         '@loutrejs/cli': loutreVersion,
         oxfmt: '^0.65.0',
         oxlint: '^1.80.0',
-        typescript: '^7.0.2',
+        typescript: '^7.1.2',
         vitest: '^4.1.11',
         ...target.devDependencies,
       },
