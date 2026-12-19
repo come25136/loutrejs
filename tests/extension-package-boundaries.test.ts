@@ -20,6 +20,8 @@ const publicPackageNames = [
   '@loutrejs/mcp',
   '@loutrejs/bullmq',
   '@loutrejs/cli',
+  '@loutrejs/oxlint-plugin',
+  '@loutrejs/graphql-content-mapper',
   'create-loutre',
 ]
 

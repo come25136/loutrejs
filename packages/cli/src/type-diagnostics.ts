@@ -169,8 +169,9 @@ export async function collectTypeDiagnostics(
         'typescript/sync に API がありません。TypeScript 7.1 以降が必要です。',
     }
   }
+  // dependency-cruiser が using 宣言を解釈できないため、明示的な dispose で後始末する。
+  const api = new moduleValue.API({ cwd, runExternalCode: true })
   try {
-    using api = new moduleValue.API({ cwd, runExternalCode: true })
     const parsed = api.parseConfigFile(tsconfigPath)
     // composite のまま entry だけを root にすると TS6307 になるため、診断専用に emit 系を落とす。
     const compilerOptions: Record<string, unknown> = {
@@ -183,45 +184,51 @@ export async function collectTypeDiagnostics(
       noEmit: true,
     }
     delete compilerOptions['tsBuildInfoFile']
-    using snapshot = api.createSnapshot({
+    const snapshot = api.createSnapshot({
       createPrograms: [{ rootFiles: [entry], compilerOptions }],
     })
-    const diagnostics: TypeDiagnostic[] = parsed.errors.map(toTypeDiagnostic)
-    for (const project of snapshot.getProjects()) {
-      const program = project.program
-      for (const diagnostic of [
-        ...program.getSyntacticDiagnostics(),
-        ...program.getSemanticDiagnostics(),
-        ...program.getProgramDiagnostics(),
-      ]) {
-        if (
-          diagnostic.fileName &&
-          diagnostic.fileName.split(sep).includes('node_modules')
-        ) {
-          continue
+    try {
+      const diagnostics: TypeDiagnostic[] = parsed.errors.map(toTypeDiagnostic)
+      for (const project of snapshot.getProjects()) {
+        const program = project.program
+        for (const diagnostic of [
+          ...program.getSyntacticDiagnostics(),
+          ...program.getSemanticDiagnostics(),
+          ...program.getProgramDiagnostics(),
+        ]) {
+          if (
+            diagnostic.fileName &&
+            diagnostic.fileName.split(sep).includes('node_modules')
+          ) {
+            continue
+          }
+          diagnostics.push(toTypeDiagnostic(diagnostic))
         }
-        diagnostics.push(toTypeDiagnostic(diagnostic))
       }
+      const seen = new Set<string>()
+      const unique = diagnostics.filter((diagnostic) => {
+        const key = [
+          diagnostic.fileName ?? '',
+          diagnostic.line ?? '',
+          diagnostic.character ?? '',
+          diagnostic.code,
+          diagnostic.message,
+        ].join(':')
+        if (seen.has(key)) return false
+        seen.add(key)
+        return true
+      })
+      return { status: 'checked', diagnostics: unique, tsconfigPath }
+    } finally {
+      snapshot[Symbol.dispose]()
     }
-    const seen = new Set<string>()
-    const unique = diagnostics.filter((diagnostic) => {
-      const key = [
-        diagnostic.fileName ?? '',
-        diagnostic.line ?? '',
-        diagnostic.character ?? '',
-        diagnostic.code,
-        diagnostic.message,
-      ].join(':')
-      if (seen.has(key)) return false
-      seen.add(key)
-      return true
-    })
-    return { status: 'checked', diagnostics: unique, tsconfigPath }
   } catch (error) {
     return {
       status: 'unavailable',
       reason: `型診断の取得に失敗しました: ${error instanceof Error ? error.message : String(error)}`,
     }
+  } finally {
+    api[Symbol.dispose]()
   }
 }
 
