@@ -9,8 +9,9 @@ import { snapshotJson } from './json.js'
 class PublicToolError extends Error {}
 
 /**
- * Tool利用者へそのまま見せてよいエラーを作る（`mcp.toolError`）。
- * handlerから `throw` すると、内部エラーの詳細を伏せたままmessageが返る。
+ * Creates an error that is safe to show to Tool users as-is
+ * (`mcp.toolError`). `throw` it from a handler and the message is returned
+ * while internal error details stay hidden.
  */
 export function toolError(message: string): Error {
   return new PublicToolError(message)

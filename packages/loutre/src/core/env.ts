@@ -25,8 +25,9 @@ export interface EnvClass<TSchema extends EnvSchema = EnvSchema> extends Class<
 }
 
 /**
- * 環境変数のスキーマを宣言する。返り値を継承したクラスをModuleの `environment` に登録すると、
- * 起動時に検証済みの値がproviderとして注入できるようになる。
+ * Declares the schema for environment variables. Register a class extending
+ * the return value in a Module's `environment` and the values, validated at
+ * startup, become injectable as a provider.
  *
  * @example
  * ```ts
@@ -35,7 +36,7 @@ export interface EnvClass<TSchema extends EnvSchema = EnvSchema> extends Class<
  * ) {}
  *
  * const AppModule = module({ environment: [AppEnv], executions: [GreetingHttp] })
- * // 利用側: constructor(readonly env = inject(AppEnv)) {}
+ * // Consumer side: constructor(readonly env = inject(AppEnv)) {}
  * ```
  */
 export function env<TSchema extends EnvSchema>(

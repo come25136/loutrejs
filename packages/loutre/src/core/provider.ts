@@ -74,8 +74,10 @@ export interface FactoryDefinition<T> extends ProviderScopeOptions {
 }
 
 /**
- * provider登録を宣言する。クラス自身を登録するだけなら `providers: [Service]` の省略形で足り、
- * tokenへの対応付けや値・factory・条件分岐が必要な場合に `provide(token).useClass(...)` 等を使う。
+ * Declares a provider registration. Registering a class itself only needs
+ * the `providers: [Service]` shorthand; use `provide(token).useClass(...)`
+ * and friends when you need a token mapping, a value, a factory, or
+ * conditional registration.
  *
  * @example
  * ```ts

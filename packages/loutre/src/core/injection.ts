@@ -72,10 +72,10 @@ export class InjectionContextError extends Error {
 }
 
 /**
- * 現在の注入コンテキストから依存を解決する。
- * providerのconstructorやexecutionの `factory` の既定引数で使うのが基本形で、
- * 解決対象はModuleのprovidersに登録されている必要がある。
- * 注入コンテキスト外で呼ぶと {@link InjectionContextError} を投げる。
+ * Resolves a dependency from the current injection context. The basic form
+ * is a default argument in a provider constructor or an execution `factory`;
+ * the target must be registered in the Module's providers. Calling it
+ * outside an injection context throws {@link InjectionContextError}.
  *
  * @example
  * ```ts
@@ -91,7 +91,7 @@ export function inject<TToken extends TokenLike>(
   return context.resolve(token, context.consumer) as TokenValue<TToken>
 }
 
-/** Modelに現れない依存は解決できないため、依存宣言の分岐ではなく構築metadataの取得に使う。 */
+/** Dependencies that do not appear in the Model cannot be resolved, so this is for obtaining construction metadata, not for branching on dependency declarations. */
 export function injectInquirer(): DependencyConsumer | undefined {
   return currentInjectionContext()?.inquirer
 }

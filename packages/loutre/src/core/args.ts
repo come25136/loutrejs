@@ -25,8 +25,9 @@ export interface ArgsClass<
 }
 
 /**
- * 起動引数のスキーマを宣言する。返り値を継承したクラスを `application({ arguments })` に渡すと、
- * 検証済みの値がproviderとして注入できるようになる。CLIやTask実行の入力に使う。
+ * Declares the schema for startup arguments. Pass a class extending the
+ * return value to `application({ arguments })` and the validated values
+ * become injectable as a provider. Used for CLI and Task execution input.
  *
  * @example
  * ```ts

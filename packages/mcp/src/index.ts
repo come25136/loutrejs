@@ -16,8 +16,9 @@ export type {
 } from './oauth.js'
 
 /**
- * MCP Extensionの公開API（`@loutrejs/mcp` の `mcp`）。
- * Contract宣言・endpoint実装・利用者向けエラーをここから使う。
+ * The MCP Extension's public API (`mcp` from `@loutrejs/mcp`). Contract
+ * declarations, endpoint implementations, and user-facing errors all live
+ * here.
  */
 export const mcp = Object.freeze({
   contract: defineMcpContract,

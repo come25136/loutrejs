@@ -38,8 +38,9 @@ export interface QueueConsumerDriver {
 }
 
 /**
- * Queueを宣言する。`payload` スキーマがconsumer Taskの入力型になる。
- * 実driverとの接続は `bindQueueDriver()` やBullMQ等のprovider登録で行う。
+ * Declares a Queue. The `payload` schema becomes the consumer Task's input
+ * type. Connect it to a real driver with `bindQueueDriver()` or by
+ * registering a provider such as BullMQ.
  *
  * @example
  * ```ts
@@ -83,8 +84,8 @@ export function queueRuntimeToken(
 }
 
 /**
- * Queueへconsumer driverを結び付けるprovider登録を作る。
- * Moduleの `providers` に入れて使う。
+ * Creates a provider registration that binds a consumer driver to a Queue.
+ * Put it in a Module's `providers`.
  */
 export function bindQueueDriver(
   descriptor: QueueDescriptor,

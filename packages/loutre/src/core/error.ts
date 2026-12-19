@@ -3,8 +3,9 @@ import type { SchemaOutput, StandardSchemaV1 } from './schema.js'
 const domainErrorMarker = Symbol('loutre.domain-error')
 
 /**
- * ドメインエラーの実体。{@link domainError} で定義したfactoryを呼ぶと生成される。
- * HTTPレスポンスへの変換はContract側の `http.error()` が所有する。
+ * A domain error instance, created by calling a factory defined with
+ * {@link domainError}. Conversion to an HTTP response is owned by
+ * `http.error()` on the Contract side.
  */
 export class DomainError<TData = unknown> extends Error {
   readonly [domainErrorMarker] = true
@@ -34,9 +35,10 @@ export interface ErrorDefinition<
 }
 
 /**
- * ドメインエラーを定義する。`code` と `data` スキーマを持ち、呼び出すと {@link DomainError} を作る。
- * `throw` して使い、HTTPへの変換はContractの `error: http.error(...)` で宣言する。
- * 型ガードは定義の `.is(error)` を使う。
+ * Defines a domain error with a `code` and a `data` schema. Calling it
+ * creates a {@link DomainError}; `throw` it, and declare the HTTP conversion
+ * with `error: http.error(...)` on the Contract. Use the definition's
+ * `.is(error)` as a type guard.
  *
  * @example
  * ```ts

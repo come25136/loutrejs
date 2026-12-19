@@ -47,15 +47,16 @@ export interface McpImplementation<
 > {}
 
 /**
- * MCP Contractを宣言する（`mcp.contract`）。
- * Toolごとに説明・scope・input/outputスキーマを定義し、実装（{@link defineMcpImplementation}）の正本になる。
- * Tool名はContractのキーで指定する。
+ * Declares an MCP Contract (`mcp.contract`). Defines each Tool's
+ * description, scopes, and input/output schemas, and serves as the source
+ * of truth for the implementation ({@link defineMcpImplementation}). Tool
+ * names are the Contract's keys.
  *
  * @example
  * ```ts
  * const GreetingContract = mcp.contract({
  *   greet: {
- *     description: '名前を指定して挨拶する',
+ *     description: 'Greet someone by name',
  *     scopes: [],
  *     input: z.object({ name: z.string().min(1) }),
  *     output: z.object({ message: z.string() }),
@@ -104,9 +105,9 @@ export function defineMcpContract(tools: McpTools): McpContract {
 }
 
 /**
- * MCP endpointの実装を宣言する（`mcp.implementation`）。
- * HTTP Contractのワイルドカードrawルートへ載せ、`factory` がTool handler一式を返す。
- * 依存は `inject()` の既定引数で受け取る。
+ * Declares an MCP endpoint implementation (`mcp.implementation`). Mount it
+ * on a wildcard raw route of an HTTP Contract; the `factory` returns the set
+ * of Tool handlers. Dependencies arrive as `inject()` default arguments.
  *
  * @example
  * ```ts

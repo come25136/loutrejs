@@ -80,8 +80,9 @@ export type ModuleTemplate<
 }
 
 /**
- * Moduleを宣言する。providers・executions・imports・environmentを束ね、
- * Application Modelの構成単位になる。関数を渡すと引数で構成を変えられる動的Module templateになる。
+ * Declares a Module, bundling providers, executions, imports, and
+ * environment into a unit of the Application Model. Passing a function makes
+ * it a dynamic Module template whose configuration varies with its argument.
  *
  * @example
  * ```ts
@@ -92,12 +93,12 @@ export type ModuleTemplate<
  * })
  * ```
  *
- * @example 動的Module
+ * @example Dynamic module
  * ```ts
  * const DatabaseModule = module((options: { url: string }) => ({
  *   providers: [provide(DatabaseUrl).useValue(options.url)],
  * }))
- * // 利用側: application({ modules: [DatabaseModule({ url })] })
+ * // Consumer side: application({ modules: [DatabaseModule({ url })] })
  * ```
  */
 export function module<const TDefinition extends ModuleDefinition>(

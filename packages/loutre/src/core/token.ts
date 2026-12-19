@@ -24,8 +24,9 @@ export type TokenValue<TToken> =
       : never
 
 /**
- * 依存注入のtokenを定義する。クラスで表せない依存（設定値・interface・外部driver）に使う。
- * 登録は `provide(token).useValue(...)` 等、取得は `inject(token)`。
+ * Defines a dependency injection token, for dependencies a class cannot
+ * represent (configuration values, interfaces, external drivers). Register
+ * with `provide(token).useValue(...)` etc. and retrieve with `inject(token)`.
  *
  * @example
  * ```ts

@@ -52,9 +52,10 @@ export type TriggerDefinition =
   | QueueConsumerTriggerDefinition
 
 /**
- * Taskを宣言する（`@loutrejs/loutre/tasks`）。
- * `factory` は依存を `inject()` の既定引数で受け取り、入力を受けて実行する関数を返す。
- * 実行契機は {@link cron} / {@link fixedDelay} / {@link consume} のTriggerで宣言する。
+ * Declares a Task (`@loutrejs/loutre/tasks`). The `factory` receives
+ * dependencies as `inject()` default arguments and returns a function that
+ * runs with the given input. Declare what triggers execution with a
+ * {@link cron} / {@link fixedDelay} / {@link consume} Trigger.
  *
  * @example
  * ```ts
@@ -84,9 +85,9 @@ export function task<TInput = void, TOutput = void>(definition: {
 }
 
 /**
- * cron式でTaskを定期実行するTriggerを宣言する（`trigger.cron`）。
- * `timezone` は必須で、重なった場合の扱いは `overlap`（既定 `'skip'`）で決める。
- * 対象Taskは入力なし（void）である必要がある。
+ * Declares a Trigger that runs a Task on a cron schedule (`trigger.cron`).
+ * `timezone` is required, and `overlap` (default `'skip'`) decides what
+ * happens when runs overlap. The target Task must take no input (void).
  */
 export function cron<const TTask extends AnyTaskDefinition>(
   declaration: {
@@ -110,8 +111,9 @@ export function cron<const TTask extends AnyTaskDefinition>(
 }
 
 /**
- * 前回完了から一定間隔でTaskを実行するTriggerを宣言する（`trigger.fixedDelay`）。
- * `delay` はミリ秒で、`immediate: true` で起動直後にも実行する。
+ * Declares a Trigger that runs a Task at a fixed interval after the
+ * previous run completes (`trigger.fixedDelay`). `delay` is in milliseconds,
+ * and `immediate: true` also runs it right after startup.
  *
  * @example
  * ```ts
@@ -156,9 +158,9 @@ type ConsumerTaskConstraint<TQueue, TTask> = [TaskInput<TTask>] extends [
   : never
 
 /**
- * Queueのpayloadを受けてTaskを実行するTriggerを宣言する（`trigger.consume`）。
- * Queueのpayload型とTaskの入力型が一致している必要がある。
- * driver（BullMQ等）は同じModuleのproviderとして登録する。
+ * Declares a Trigger that runs a Task with a Queue payload
+ * (`trigger.consume`). The Queue's payload type must match the Task's input
+ * type. Register the driver (BullMQ etc.) as a provider in the same Module.
  */
 export function consume<
   const TQueue extends QueueDescriptor<any>,

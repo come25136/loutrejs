@@ -30,9 +30,10 @@ export interface ApplicationDefinition<
 }
 
 /**
- * Applicationを宣言する。Module一覧からcanonical Application Modelを構築し、
- * CLI・DevTools・各runtime adapterが同じModelを共有する。
- * 起動はruntime側（Node/Bun/Workers/Lambda）や `bootstrapApplication()` が担う。
+ * Declares an Application. Builds the canonical Application Model from the
+ * list of Modules, so the CLI, DevTools, and each runtime adapter share the
+ * same Model. Starting the application is the runtime's job (Node, Bun,
+ * Workers, Lambda) or `bootstrapApplication()`.
  *
  * @example
  * ```ts

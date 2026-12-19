@@ -1,7 +1,7 @@
 import { runtimeSupportFeatures } from './capability.js'
 import type { RuntimeSupportProfile } from './capability.js'
 
-/** CLIが`@loutrejs/node`へ依存するとBunでもNode.js専用moduleを評価するため、Capability metadataだけをruntime-neutral側へ分離する。 */
+/** If the CLI depended on `@loutrejs/node`, Node.js-only modules would be evaluated under Bun too, so only the capability metadata lives on the runtime-neutral side. */
 export const nodeRuntimeSupport = {
   runtime: 'node',
   capabilities: runtimeSupportFeatures([

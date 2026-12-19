@@ -48,8 +48,9 @@ export type HttpRawExecutionDefinition = ExecutionDefinition<
 >
 
 /**
- * スキーマ検証を介さない生のHTTPルートを宣言する（`http.raw`）。
- * Contractの型付けが不要なWebhook受信やプロキシなど、Request/Responseを直接扱う場合に使う。
+ * Declares a raw HTTP route without schema validation (`http.raw`). Use it
+ * when handling Request/Response directly, such as receiving webhooks or
+ * proxying, where Contract typing is not needed.
  *
  * @example
  * ```ts
@@ -80,8 +81,9 @@ export function defineHttpRaw(definition: {
 }
 
 /**
- * 生のHTTPルートの処理を別のExecutionへ委譲する（`http.delegate`）。
- * MCP endpointのように、別プロトコルの実行単位をHTTPパスへ載せる場合に使う。
+ * Delegates a raw HTTP route to another Execution (`http.delegate`). Use it
+ * to mount an execution unit of another protocol on an HTTP path, such as an
+ * MCP endpoint.
  */
 export function defineHttpDelegate<
   const TMiddlewares extends readonly AnyHttpMiddleware[] = readonly [],
@@ -108,10 +110,12 @@ export type HttpExecutionDefinition<
   ExecutionDefinition<typeof httpExecutionExtension>
 
 /**
- * HTTP Contractを宣言する（`http.contract`）。
- * ルートごとにmethod・path・request/responseスキーマを定義し、実装（{@link defineHttpImplementation}）と
- * OpenAPI生成の正本になる。契約全体を束縛する変数は `contract` または `OrdersContract` のように命名する。
- * ネストしたbranchではpath・responses・middlewaresを継承できる。
+ * Declares an HTTP Contract (`http.contract`). Defines the method, path,
+ * and request/response schemas for each route, and serves as the source of
+ * truth for the implementation ({@link defineHttpImplementation}) and for
+ * OpenAPI generation. Name the variable binding the whole contract
+ * `contract` or something like `OrdersContract`. Nested branches can
+ * inherit path, responses, and middlewares.
  *
  * @example
  * ```ts
@@ -290,9 +294,11 @@ function assertValidResponseNames(
 }
 
 /**
- * HTTP Contractの実装を宣言する（`http.implementation`）。
- * `factory` は依存を `inject()` の既定引数で受け取り、Contractの全ルートに対応するhandlerを返す。
- * handlerの戻り値は `schema: Contract.<route>.<response>` と `body` の組で、型検査される。
+ * Declares an HTTP Contract implementation (`http.implementation`). The
+ * `factory` receives dependencies as `inject()` default arguments and
+ * returns handlers for every route in the Contract. Each handler returns a
+ * `schema: Contract.<route>.<response>` and `body` pair, which is
+ * type-checked.
  *
  * @example
  * ```ts
@@ -339,9 +345,9 @@ export function defineHttpImplementation(definition: {
 }
 
 /**
- * HTTP middlewareを宣言する（`http.middleware`）。
- * 認証のように、後続handlerへ型付きstateを渡す横断処理に使う。
- * Contractの `middlewares` に列挙して適用する。
+ * Declares HTTP middleware (`http.middleware`), for cross-cutting concerns
+ * such as authentication that pass typed state to downstream handlers.
+ * Apply it by listing it in a Contract's `middlewares`.
  */
 export function defineHttpMiddleware<
   TContribution extends object = {},
@@ -367,8 +373,9 @@ export const validate = Object.freeze({
 })
 
 /**
- * HTTP Extensionの公開API（`@loutrejs/loutre/http` の `http`）。
- * Contract宣言・実装・middleware・認証・CORS・エラー変換をここから使う。
+ * The HTTP Extension's public API (`http` from `@loutrejs/loutre/http`).
+ * Contract declarations, implementations, middleware, authentication, CORS,
+ * and error conversion all live here.
  */
 export const executionHttp = Object.freeze({
   isWebSocketUpgrade,
