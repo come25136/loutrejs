@@ -1,0 +1,27 @@
+{
+  "description": "Loutre conventions for oxlint and ESLint",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "license": "MIT",
+  "name": "@loutrejs/oxlint-plugin",
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "repository": {
+    "directory": "packages/oxlint-plugin",
+    "type": "git",
+    "url": "https://github.com/come25136/loutrejs"
+  },
+  "sideEffects": false,
+  "type": "module",
+  "types": "./dist/index.d.ts",
+  "version": "0.12.1"
+}

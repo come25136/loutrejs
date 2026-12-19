@@ -1,8 +1,12 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "categories": {
-    "correctness": "error",
-    "suspicious": "error"
-  },
-  "ignorePatterns": ["dist/**", "coverage/**", "node_modules/**"]
+  "categories": { "correctness": "error", "suspicious": "error" },
+  "ignorePatterns": ["dist/**", "coverage/**", "node_modules/**"],
+  "jsPlugins": ["@loutrejs/oxlint-plugin"],
+  "rules": {
+    "loutre/contract-naming": "error",
+    "loutre/no-process-env": "error",
+    "loutre/no-public-api-alias": "error",
+    "loutre/no-unknown-assertion": "error"
+  }
 }
