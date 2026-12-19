@@ -47,6 +47,20 @@ export type HttpRawExecutionDefinition = ExecutionDefinition<
   typeof httpExecutionExtension
 >
 
+/**
+ * Declares a raw HTTP route without schema validation (`http.raw`). Use it
+ * when handling Request/Response directly, such as receiving webhooks or
+ * proxying, where Contract typing is not needed.
+ *
+ * @example
+ * ```ts
+ * export const Webhook = http.raw({
+ *   name: 'Webhook',
+ *   route: { method: 'POST', path: '/webhooks/example' },
+ *   factory: () => async (ctx) => new Response(await ctx.request.text()),
+ * })
+ * ```
+ */
 export function defineHttpRaw<
   const TMiddlewares extends readonly AnyHttpMiddleware[] = readonly [],
 >(
@@ -66,6 +80,11 @@ export function defineHttpRaw(definition: {
   } satisfies HttpDefinition)
 }
 
+/**
+ * Delegates a raw HTTP route to another Execution (`http.delegate`). Use it
+ * to mount an execution unit of another protocol on an HTTP path, such as an
+ * MCP endpoint.
+ */
 export function defineHttpDelegate<
   const TMiddlewares extends readonly AnyHttpMiddleware[] = readonly [],
 >(
@@ -90,6 +109,28 @@ export type HttpExecutionDefinition<
 > = HttpImplementationDefinition<TContract> &
   ExecutionDefinition<typeof httpExecutionExtension>
 
+/**
+ * Declares an HTTP Contract (`http.contract`). Defines the method, path,
+ * and request/response schemas for each route, and serves as the source of
+ * truth for the implementation ({@link defineHttpImplementation}) and for
+ * OpenAPI generation. Name the variable binding the whole contract
+ * `contract` or something like `OrdersContract`. Nested branches can
+ * inherit path, responses, and middlewares.
+ *
+ * @example
+ * ```ts
+ * export const GreetingContract = http.contract({
+ *   greet: {
+ *     method: 'GET',
+ *     path: '/greetings/{name}',
+ *     request: { params: { name: z.string().min(1) } },
+ *     responses: {
+ *       ok: { status: 200, body: z.object({ message: z.string() }) },
+ *     },
+ *   },
+ * })
+ * ```
+ */
 export function defineHttpContract<const TTree extends HttpContractRouteTree>(
   routes: TTree &
     (Extract<
@@ -252,6 +293,29 @@ function assertValidResponseNames(
   }
 }
 
+/**
+ * Declares an HTTP Contract implementation (`http.implementation`). The
+ * `factory` receives dependencies as `inject()` default arguments and
+ * returns handlers for every route in the Contract. Each handler returns a
+ * `schema: Contract.<route>.<response>` and `body` pair, which is
+ * type-checked.
+ *
+ * @example
+ * ```ts
+ * export const GreetingHttp = http.implementation({
+ *   name: 'GreetingHttp',
+ *   contract: GreetingContract,
+ *   factory: (greetings = inject(GreetingService)) => ({
+ *     async greet(ctx) {
+ *       return {
+ *         schema: GreetingContract.greet.ok,
+ *         body: greetings.greet(ctx.input.params.name),
+ *       }
+ *     },
+ *   }),
+ * })
+ * ```
+ */
 export function defineHttpImplementation<
   const TContract extends HttpContract,
   const THandlers extends object = {},
@@ -280,6 +344,11 @@ export function defineHttpImplementation(definition: {
   } satisfies HttpDefinition)
 }
 
+/**
+ * Declares HTTP middleware (`http.middleware`), for cross-cutting concerns
+ * such as authentication that pass typed state to downstream handlers.
+ * Apply it by listing it in a Contract's `middlewares`.
+ */
 export function defineHttpMiddleware<
   TContribution extends object = {},
 >(definition: {
@@ -303,6 +372,11 @@ export const validate = Object.freeze({
   body: bodyValidation,
 })
 
+/**
+ * The HTTP Extension's public API (`http` from `@loutrejs/loutre/http`).
+ * Contract declarations, implementations, middleware, authentication, CORS,
+ * and error conversion all live here.
+ */
 export const executionHttp = Object.freeze({
   isWebSocketUpgrade,
   basicAuth,

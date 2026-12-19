@@ -46,6 +46,24 @@ export interface McpImplementation<
       ]
 > {}
 
+/**
+ * Declares an MCP Contract (`mcp.contract`). Defines each Tool's
+ * description, scopes, and input/output schemas, and serves as the source
+ * of truth for the implementation ({@link defineMcpImplementation}). Tool
+ * names are the Contract's keys.
+ *
+ * @example
+ * ```ts
+ * const GreetingContract = mcp.contract({
+ *   greet: {
+ *     description: 'Greet someone by name',
+ *     scopes: [],
+ *     input: z.object({ name: z.string().min(1) }),
+ *     output: z.object({ message: z.string() }),
+ *   },
+ * })
+ * ```
+ */
 export function defineMcpContract<const TTools extends McpTools>(
   tools: TTools &
     Record<Extract<keyof TTools, symbol>, never> & {
@@ -86,6 +104,26 @@ export function defineMcpContract(tools: McpTools): McpContract {
   return Object.freeze(contract)
 }
 
+/**
+ * Declares an MCP endpoint implementation (`mcp.implementation`). Mount it
+ * on a wildcard raw route of an HTTP Contract; the `factory` returns the set
+ * of Tool handlers. Dependencies arrive as `inject()` default arguments.
+ *
+ * @example
+ * ```ts
+ * const greetingEndpoint = mcp.implementation({
+ *   name: 'greeting',
+ *   version: '1.0.0',
+ *   route: ApiContract.routes.mcp,
+ *   contract: GreetingContract,
+ *   factory: () => ({
+ *     tools: {
+ *       greet: ({ input }) => ({ message: `Hello, ${input.name}!` }),
+ *     },
+ *   }),
+ * })
+ * ```
+ */
 export function defineMcpImplementation<
   const TRoute extends HttpContractRawRoute,
   const TContract extends McpContract,

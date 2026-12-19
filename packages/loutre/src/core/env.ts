@@ -24,6 +24,21 @@ export interface EnvClass<TSchema extends EnvSchema = EnvSchema> extends Class<
   ): EnvKey<SchemaOutput<TSchema>[TKey]>
 }
 
+/**
+ * Declares the schema for environment variables. Register a class extending
+ * the return value in a Module's `environment` and the values, validated at
+ * startup, become injectable as a provider.
+ *
+ * @example
+ * ```ts
+ * export class AppEnv extends env(
+ *   z.object({ PORT: z.coerce.number().int().positive().default(3000) }),
+ * ) {}
+ *
+ * const AppModule = module({ environment: [AppEnv], executions: [GreetingHttp] })
+ * // Consumer side: constructor(readonly env = inject(AppEnv)) {}
+ * ```
+ */
 export function env<TSchema extends EnvSchema>(
   schema: TSchema,
 ): EnvClass<TSchema> {

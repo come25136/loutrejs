@@ -73,6 +73,19 @@ export interface FactoryDefinition<T> extends ProviderScopeOptions {
   readonly use: (...dependencies: any[]) => T
 }
 
+/**
+ * Declares a provider registration. Registering a class itself only needs
+ * the `providers: [Service]` shorthand; use `provide(token).useClass(...)`
+ * and friends when you need a token mapping, a value, a factory, or
+ * conditional registration.
+ *
+ * @example
+ * ```ts
+ * const AppModule = module({
+ *   providers: [provide(DATABASE).useClass(InMemoryDatabase), UserRepository],
+ * })
+ * ```
+ */
 export function provide<TToken extends TokenLike>(token: TToken) {
   return {
     useClass(

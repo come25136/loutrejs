@@ -53,6 +53,8 @@ for (const file of files) {
         alias === 'dm'
       )
         continue
+      // この入力は、別名 import を検出する lint ルール自体の検証である。
+      if (file === 'tests/oxlint-plugin.test.ts') continue
       const line = source.slice(0, match.index).split('\n').length
       console.error(
         `${file}:${line}  ${from} の公開 API は ${name} として import してください（現在の別名: ${alias}）。`,

@@ -51,6 +51,22 @@ export type TriggerDefinition =
   | FixedDelayTriggerDefinition
   | QueueConsumerTriggerDefinition
 
+/**
+ * Declares a Task (`@loutrejs/loutre/tasks`). The `factory` receives
+ * dependencies as `inject()` default arguments and returns a function that
+ * runs with the given input. Declare what triggers execution with a
+ * {@link cron} / {@link fixedDelay} / {@link consume} Trigger.
+ *
+ * @example
+ * ```ts
+ * export const cleanup = task<void, void>({
+ *   name: 'cleanup',
+ *   factory: () => async () => {
+ *     console.log('cleanup')
+ *   },
+ * })
+ * ```
+ */
 export function task<TInput = void, TOutput = void>(definition: {
   readonly name: string
   readonly factory: () => TaskRuntime<TInput, TOutput>
@@ -68,6 +84,11 @@ export function task<TInput = void, TOutput = void>(definition: {
   })
 }
 
+/**
+ * Declares a Trigger that runs a Task on a cron schedule (`trigger.cron`).
+ * `timezone` is required, and `overlap` (default `'skip'`) decides what
+ * happens when runs overlap. The target Task must take no input (void).
+ */
 export function cron<const TTask extends AnyTaskDefinition>(
   declaration: {
     readonly name: string
@@ -89,6 +110,21 @@ export function cron<const TTask extends AnyTaskDefinition>(
   })
 }
 
+/**
+ * Declares a Trigger that runs a Task at a fixed interval after the
+ * previous run completes (`trigger.fixedDelay`). `delay` is in milliseconds,
+ * and `immediate: true` also runs it right after startup.
+ *
+ * @example
+ * ```ts
+ * export const heartbeat = trigger.fixedDelay({
+ *   name: 'heartbeat',
+ *   delay: 5_000,
+ *   immediate: true,
+ *   task: cleanup,
+ * })
+ * ```
+ */
 export function fixedDelay<const TTask extends AnyTaskDefinition>(
   declaration: {
     readonly name: string
@@ -121,6 +157,11 @@ type ConsumerTaskConstraint<TQueue, TTask> = [TaskInput<TTask>] extends [
     : never
   : never
 
+/**
+ * Declares a Trigger that runs a Task with a Queue payload
+ * (`trigger.consume`). The Queue's payload type must match the Task's input
+ * type. Register the driver (BullMQ etc.) as a provider in the same Module.
+ */
 export function consume<
   const TQueue extends QueueDescriptor<any>,
   const TTask extends AnyTaskDefinition,

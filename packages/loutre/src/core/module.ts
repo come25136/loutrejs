@@ -79,6 +79,28 @@ export type ModuleTemplate<
   readonly [moduleTypeInfo]?: ModuleTypeInfo<TDefinition>
 }
 
+/**
+ * Declares a Module, bundling providers, executions, imports, and
+ * environment into a unit of the Application Model. Passing a function makes
+ * it a dynamic Module template whose configuration varies with its argument.
+ *
+ * @example
+ * ```ts
+ * const AppModule = module({
+ *   name: 'AppModule',
+ *   providers: [GreetingService],
+ *   executions: [GreetingHttp],
+ * })
+ * ```
+ *
+ * @example Dynamic module
+ * ```ts
+ * const DatabaseModule = module((options: { url: string }) => ({
+ *   providers: [provide(DatabaseUrl).useValue(options.url)],
+ * }))
+ * // Consumer side: application({ modules: [DatabaseModule({ url })] })
+ * ```
+ */
 export function module<const TDefinition extends ModuleDefinition>(
   definition: TDefinition,
 ): ModuleInstance<TDefinition>

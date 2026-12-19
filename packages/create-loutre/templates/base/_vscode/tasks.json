@@ -1,0 +1,63 @@
+{
+  "tasks": [
+    {
+      "args": ["loutre", "check", "--entry", "src/app.ts"],
+      "command": "npx",
+      "detail": "Application Modelの診断をProblemsへ出す",
+      "label": "loutre: check",
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "clear": true, "panel": "shared", "reveal": "silent" },
+      "problemMatcher": {
+        "fileLocation": ["relative", "${workspaceFolder}"],
+        "owner": "loutre",
+        "pattern": [
+          { "code": 1, "file": 2, "regexp": "^(LUTRE_\\S+)\\s+(.+)$" },
+          { "message": 1, "regexp": "^(.+)$" }
+        ],
+        "source": "loutre check"
+      },
+      "type": "shell"
+    },
+    {
+      "args": ["oxlint", "--format", "unix"],
+      "command": "npx",
+      "detail": "oxlintの診断をProblemsへ出す",
+      "label": "loutre: lint",
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "clear": true, "panel": "shared", "reveal": "silent" },
+      "problemMatcher": {
+        "fileLocation": ["relative", "${workspaceFolder}"],
+        "owner": "oxlint",
+        "pattern": {
+          "code": 6,
+          "column": 3,
+          "file": 1,
+          "line": 2,
+          "message": 4,
+          "regexp": "^(.+):(\\d+):(\\d+):\\s+(.+)\\s+\\[(Error|Warning)/(.+)\\]$",
+          "severity": 5
+        },
+        "source": "oxlint"
+      },
+      "type": "shell"
+    },
+    {
+      "args": ["tsc", "--noEmit", "--pretty", "false"],
+      "command": "npx",
+      "detail": "TypeScriptの型診断をProblemsへ出す",
+      "label": "loutre: typecheck",
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "clear": true, "panel": "shared", "reveal": "silent" },
+      "problemMatcher": "$tsc",
+      "type": "shell"
+    },
+    {
+      "dependsOn": ["loutre: lint", "loutre: typecheck", "loutre: check"],
+      "dependsOrder": "sequence",
+      "detail": "lint・型検査・loutre checkをまとめて実行する",
+      "label": "loutre: verify",
+      "problemMatcher": []
+    }
+  ],
+  "version": "2.0.0"
+}

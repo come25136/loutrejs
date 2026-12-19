@@ -23,6 +23,16 @@ export type TokenValue<TToken> =
       ? Value
       : never
 
+/**
+ * Defines a dependency injection token, for dependencies a class cannot
+ * represent (configuration values, interfaces, external drivers). Register
+ * with `provide(token).useValue(...)` etc. and retrieve with `inject(token)`.
+ *
+ * @example
+ * ```ts
+ * export const DATABASE = token<InMemoryDatabase>('database.primary')
+ * ```
+ */
 export function token<T>(id: string, options: TokenOptions = {}): Token<T> {
   return Object.freeze({
     kind: 'token' as const,

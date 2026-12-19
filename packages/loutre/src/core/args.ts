@@ -24,6 +24,18 @@ export interface ArgsClass<
   ): ArgsKey<SchemaOutput<TSchema>[TKey]>
 }
 
+/**
+ * Declares the schema for startup arguments. Pass a class extending the
+ * return value to `application({ arguments })` and the validated values
+ * become injectable as a provider. Used for CLI and Task execution input.
+ *
+ * @example
+ * ```ts
+ * export class AppArgs extends args(
+ *   z.object({ name: z.string().min(1).default('World') }),
+ * ) {}
+ * ```
+ */
 export function args<TSchema extends ArgsSchema>(
   schema: TSchema,
 ): ArgsClass<TSchema> {

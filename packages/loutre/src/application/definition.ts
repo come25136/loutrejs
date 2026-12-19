@@ -29,6 +29,19 @@ export interface ApplicationDefinition<
   readonly arguments: TArguments
 }
 
+/**
+ * Declares an Application. Builds the canonical Application Model from the
+ * list of Modules, so the CLI, DevTools, and each runtime adapter share the
+ * same Model. Starting the application is the runtime's job (Node, Bun,
+ * Workers, Lambda) or `bootstrapApplication()`.
+ *
+ * @example
+ * ```ts
+ * export default application({
+ *   modules: [AppModule],
+ * })
+ * ```
+ */
 export function application<
   const TModules extends readonly ModuleInstance[],
   const TArguments extends ArgsClass | undefined = undefined,

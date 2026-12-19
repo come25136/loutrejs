@@ -37,6 +37,19 @@ export interface QueueConsumerDriver {
   }): Promise<QueueConsumerHandle>
 }
 
+/**
+ * Declares a Queue. The `payload` schema becomes the consumer Task's input
+ * type. Connect it to a real driver with `bindQueueDriver()` or by
+ * registering a provider such as BullMQ.
+ *
+ * @example
+ * ```ts
+ * const orders = queue({
+ *   name: 'orders',
+ *   payload: z.object({ id: z.string() }),
+ * })
+ * ```
+ */
 export function queue<
   const TSchema extends StandardSchemaV1,
   const TName extends string = string,
@@ -70,6 +83,10 @@ export function queueRuntimeToken(
   return descriptor[queueDriverToken]
 }
 
+/**
+ * Creates a provider registration that binds a consumer driver to a Queue.
+ * Put it in a Module's `providers`.
+ */
 export function bindQueueDriver(
   descriptor: QueueDescriptor,
   driver: QueueConsumerDriver,

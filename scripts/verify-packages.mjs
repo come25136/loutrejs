@@ -13,6 +13,8 @@ const expectedPublicPackages = new Set([
   '@loutrejs/mcp',
   '@loutrejs/bullmq',
   '@loutrejs/cli',
+  '@loutrejs/graphql-content-mapper',
+  '@loutrejs/oxlint-plugin',
   'create-loutre',
 ])
 const publicPackages = new Set()
