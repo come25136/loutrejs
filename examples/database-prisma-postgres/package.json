@@ -27,7 +27,7 @@
   "devDependencies": {
     "@loutrejs/cli": "0.12.1",
     "prisma": "7.10.1",
-    "tsx": "^4.23.15",
+    "tsx": "^4.23.16",
     "typescript": "^7.0.2"
   }
 }

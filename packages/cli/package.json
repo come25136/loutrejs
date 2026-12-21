@@ -27,22 +27,22 @@
     "@graphql-codegen/core": "^7.0.0",
     "@graphql-codegen/typed-document-node": "^8.0.0",
     "@graphql-codegen/typescript": "^7.0.1",
-    "@graphql-codegen/typescript-operations": "^7.0.1",
+    "@graphql-codegen/typescript-operations": "^7.0.4",
     "@graphql-codegen/typescript-resolvers": "^7.0.1",
     "@loutrejs/loutre": "^0.12.1",
-    "@swc/core": "^1.16.22",
-    "chokidar": "^6.0.0",
+    "@swc/core": "^1.16.30",
+    "chokidar": "^6.0.1",
     "esbuild": "^0.28.2",
     "fast-glob": "^3.3.3",
     "graphql": "^17.1.0",
-    "oxfmt": "^0.79.0",
+    "oxfmt": "^0.82.0",
     "ts-pattern": "^5.9.2",
-    "ws": "^8.23.0",
+    "ws": "^8.23.2",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/ws": "^8.18.2",
-    "tsx": "^4.23.15"
+    "tsx": "^4.23.16"
   },
   "repository": {
     "type": "git",
