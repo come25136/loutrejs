@@ -15,11 +15,11 @@
     "@loutrejs/loutre": "0.12.1",
     "@loutrejs/mcp": "0.12.1",
     "@loutrejs/node": "0.12.1",
-    "@modelcontextprotocol/client": "2.4.0",
+    "@modelcontextprotocol/client": "2.6.0",
     "zod": "^4.6.5"
   },
   "devDependencies": {
     "@loutrejs/cli": "0.12.1",
-    "tsx": "^4.23.15"
+    "tsx": "^4.23.16"
   }
 }
