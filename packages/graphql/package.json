@@ -32,8 +32,8 @@
     "directory": "packages/graphql"
   },
   "dependencies": {
-    "graphql-http": "^1.23.1",
-    "graphql-ws": "^6.4.3",
+    "graphql-http": "^1.23.3",
+    "graphql-ws": "^6.5.0",
     "ts-pattern": "^5.9.2"
   }
 }
